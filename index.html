@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Worksheet Shortcuts</title>
+  <style>
+    body { font-family: Arial; background: #f9fafb; padding: 20px; color: #222; }
+    h1 { font-size: 14px; color: #999; font-weight: normal; text-align: right; margin: 0 0 10px 0; }
+    h2 { margin-top: 30px; color: #333; }
+    .section { background: #fff; padding: 15px; margin-bottom: 20px; border-radius: 10px; box-shadow: 0 0 5px rgba(0,0,0,0.1); }
+    input, button { padding: 6px 10px; margin: 5px; border-radius: 5px; border: 1px solid #ccc; }
+    button { background: #007bff; color: white; border: none; cursor: pointer; }
+    button:hover { background: #0056b3; }
+    .output-line { margin: 5px 0; }
+    footer { text-align: center; margin-top: 40px; font-size: 12px; color: #666; }
+    footer a { color: #007bff; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <h1>faisCa</h1>
+
+  <!-- TSS Calculator -->
+  <div class="section">
+    <h2>TSS Calculator</h2>
+    <input id="residue_wt1_tss" placeholder="Residue Weight 1" type="number" step="any">
+    <input id="residue_wt2_tss" placeholder="Residue Weight 2" type="number" step="any">
+    <button onclick="calculateTSS()">Calculate</button>
+    <div id="output_tss"></div>
+  </div>
+
+  <!-- TDS Calculator -->
+  <div class="section">
+    <h2>TDS Calculator</h2>
+    <input id="residue_wt1_tds" placeholder="Residue Weight 1" type="number" step="any">
+    <input id="residue_wt2_tds" placeholder="Residue Weight 2" type="number" step="any">
+    <button onclick="calculateTDS()">Calculate</button>
+    <div id="output_tds"></div>
+  </div>
+
+  <footer>
+    Built by <a href="https://fais-resume.netlify.app/" target="_blank">Fais Edathil</a>
+  </footer>
+
+  <script>
+    function randomDecimal(min, max) {
+      return (Math.random() * (max - min) + min).toFixed(4);
+    }
+
+    function calculateTSS() {
+      const filter_paper1 = parseFloat(randomDecimal(0.0878, 0.0991));
+      const filter_paper2 = parseFloat(randomDecimal(0.0878, 0.0991));
+
+      const residue_wt1 = parseFloat(document.getElementById("residue_wt1_tss").value);
+      const residue_wt2 = parseFloat(document.getElementById("residue_wt2_tss").value);
+
+      const final_wt1 = (filter_paper1 + residue_wt1).toFixed(4);
+      const final_wt2 = (filter_paper2 + residue_wt2).toFixed(4);
+
+      const result1 = ((residue_wt1 * 1000000) / 100).toFixed(2);
+      const result2 = ((residue_wt2 * 1000000) / 100).toFixed(2);
+      const avg = (parseFloat(result1) + parseFloat(result2)) / 2;
+      const rpd = (Math.abs(result1 - result2) * 100 / avg).toFixed(2);
+
+      document.getElementById("output_tss").innerHTML = `
+        <div class="output-line">Empty Wt1: ${filter_paper1} | Final Wt1: ${final_wt1} | Residue Wt1: ${residue_wt1} | Result1: ${result1}</div>
+        <div class="output-line">Empty Wt2: ${filter_paper2} | Final Wt2: ${final_wt2} | Residue Wt2: ${residue_wt2} | Result2: ${result2}</div>
+        <div class="output-line"><b>RPD:</b> ${rpd}%</div>
+      `;
+    }
+
+    function calculateTDS() {
+      const empty_dish1 = parseFloat(randomDecimal(42.7832, 59.0937));
+      const empty_dish2 = parseFloat(randomDecimal(42.7832, 59.0937));
+
+      const residue_wt1 = parseFloat(document.getElementById("residue_wt1_tds").value);
+      const residue_wt2 = parseFloat(document.getElementById("residue_wt2_tds").value);
+
+      const final_wt1 = (empty_dish1 + residue_wt1).toFixed(4);
+      const final_wt2 = (empty_dish2 + residue_wt2).toFixed(4);
+
+      const result1 = ((residue_wt1 * 1000000) / 100).toFixed(2);
+      const result2 = ((residue_wt2 * 1000000) / 100).toFixed(2);
+      const avg = (parseFloat(result1) + parseFloat(result2)) / 2;
+      const rpd = (Math.abs(result1 - result2) * 100 / avg).toFixed(2);
+
+      document.getElementById("output_tds").innerHTML = `
+        <div class="output-line">Empty Dish1: ${empty_dish1} | Final Wt1: ${final_wt1} | Residue Wt1: ${residue_wt1} | Result1: ${result1}</div>
+        <div class="output-line">Empty Dish2: ${empty_dish2} | Final Wt2: ${final_wt2} | Residue Wt2: ${residue_wt2} | Result2: ${result2}</div>
+        <div class="output-line"><b>RPD:</b> ${rpd}%</div>
+      `;
+    }
+  </script>
+</body>
+</html>
